@@ -46,9 +46,11 @@ All copy lives in [`src/data/content.js`](src/data/content.js): profile, project
 and about. To add a project, append an object to `projects`; numbering (N°001 …) is
 generated from the order. Projects without an `image` render as typographic cards.
 
-Screenshots go in `src/assets/projects/` and are imported at the top of `content.js`.
-Redact sensitive data before adding screenshots of internal systems, and set
-`redacted: true` so the card is labelled.
+Project images in `src/assets/projects/` are laptop banners (2400 × 1500) imported at the
+top of `content.js`. Raw screenshots live in `design/screens/`; to make a new banner, open
+`design/laptop-banner.html?img=screens/<name>.png&url=<address>` and screenshot it at
+2400 × 1500. Redact sensitive data before adding screenshots of internal systems, and set
+`redacted: true` (or `demoData: true` for mock data) on the project.
 
 ## Contact form
 

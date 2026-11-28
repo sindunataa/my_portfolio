@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import Preloader from './components/Preloader';
 import Header from './components/Header';
-import Hud from './components/Hud';
 import Dock from './components/Dock';
 import Hero from './components/Hero';
 import WorkField from './components/WorkField';
@@ -34,7 +33,6 @@ export default function App() {
         </AnimatePresence>
 
         <Header />
-        <Hud />
         <Dock />
 
         <main>

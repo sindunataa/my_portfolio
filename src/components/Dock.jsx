@@ -57,7 +57,6 @@ export default function Dock() {
                   className={`relative z-10 flex items-baseline gap-1.5 rounded-full px-3 py-2 text-[13px] tracking-[-0.01em] transition-colors duration-300 sm:px-4 sm:text-[14px] ${
                     isActive ? (light ? 'text-paper' : 'text-ink') : 'opacity-75 hover:opacity-100'
                   }`}>
-                  <span className="label hidden text-[10px] opacity-60 sm:inline">{link.no}</span>
                   {link.label}
                 </a>
               </li>

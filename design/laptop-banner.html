@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  Laptop banner template for project images (2400 x 1500).
+  Open in a browser with:  laptop-banner.html?img=screens/<name>.png&url=<address shown in the bar>
+  then take a 2400 x 1500 screenshot (e.g. Playwright, viewport 2400 x 1500) and save it as
+  src/assets/projects/<name>.jpg. The screen area shows the image at 1552 x 916, anchored top left.
+-->
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 2400px; height: 1500px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(120% 90% at 50% 18%, #f4f2ee 0%, #e7e4de 55%, #d9d5cd 100%);
+    position: relative;
+    font-family: system-ui, sans-serif;
+  }
+  /* faint technical grid */
+  body::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(18,18,18,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(18,18,18,.045) 1px, transparent 1px);
+    background-size: 80px 80px; background-position: 40px 40px;
+    mask-image: radial-gradient(75% 70% at 50% 45%, #000 30%, transparent 100%);
+  }
+  .stage { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); width: 1760px; }
+  /* lid */
+  .lid {
+    position: relative; margin: 0 auto; width: 1620px;
+    padding: 34px 34px 46px; border-radius: 46px 46px 14px 14px;
+    background: linear-gradient(180deg, #1b1b1e, #0c0c0e);
+    box-shadow:
+      inset 0 0 0 3px #3a3a3f,
+      inset 0 0 0 5px #111113,
+      0 40px 80px -30px rgba(0,0,0,.35);
+  }
+  .cam { position: absolute; top: 14px; left: 50%; width: 10px; height: 10px; margin-left: -5px;
+    border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4b5563, #0b0b0c 70%); }
+  .screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; background: #fff;
+    display: flex; flex-direction: column; }
+  .chrome { flex: none; height: 54px; display: flex; align-items: center; gap: 22px; padding: 0 22px;
+    background: #f3f3f4; border-bottom: 1px solid #dedee2; }
+  .dots { display: flex; gap: 10px; }
+  .dots i { width: 13px; height: 13px; border-radius: 50%; background: #cfcfd4; }
+  .url { flex: 1; max-width: 640px; margin: 0 auto; height: 32px; border-radius: 9px; background: #e6e6e9;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    font: 500 16px/1 -apple-system, 'Segoe UI', Inter, system-ui, sans-serif; color: #55555c; letter-spacing: .01em; }
+  .url svg { width: 13px; height: 13px; }
+  .spacer { width: 59px; }
+  .view { position: relative; flex: 1; overflow: hidden; }
+  .view img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+  /* glass reflection */
+  .screen::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 38%); }
+  .hinge { width: 1640px; height: 14px; margin: 0 auto; border-radius: 0 0 8px 8px;
+    background: linear-gradient(180deg, #2a2a2e, #4a4a50); }
+  /* base */
+  .base { position: relative; width: 1760px; height: 38px; margin: 0 auto;
+    border-radius: 4px 4px 34px 34px / 4px 4px 30px 30px;
+    background: linear-gradient(180deg, #e4e4e7 0%, #c9c9ce 45%, #a1a1a8 100%);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.75), inset 0 -2px 3px rgba(0,0,0,.18); }
+  .notch { position: absolute; top: 0; left: 50%; width: 260px; height: 16px; margin-left: -130px;
+    border-radius: 0 0 16px 16px; background: linear-gradient(180deg, #a9a9af, #c6c6cb); }
+  .shadow { width: 1700px; height: 60px; margin: -14px auto 0; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.32), rgba(0,0,0,0)); filter: blur(6px); }
+</style></head>
+<body>
+  <div class="stage">
+    <div class="lid"><span class="cam"></span><div class="screen">
+      <div class="chrome"><span class="dots"><i></i><i></i><i></i></span>
+        <span class="url"><svg viewBox="0 0 16 16" fill="#7a7a82"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1Zm2 0h4V5a2 2 0 1 0-4 0v2Z"/></svg><span id="url"></span></span>
+        <span class="spacer"></span></div>
+      <div class="view"><img id="shot" alt=""></div></div></div>
+    <div class="hinge"></div>
+    <div class="base"><span class="notch"></span></div>
+    <div class="shadow"></div>
+  </div>
+<script>
+  const p = new URLSearchParams(location.search);
+  const img = document.getElementById('shot');
+  img.src = p.get('img');
+  document.getElementById('url').textContent = p.get('url') || '';
+  if (p.get('pos')) img.style.objectPosition = p.get('pos');
+</script>
+</body></html>

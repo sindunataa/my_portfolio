@@ -1,11 +1,12 @@
 // All site copy lives here. Edit this file to update the portfolio.
 import portrait from '../assets/personal/portrait.png';
-import salesorder from '../assets/projects/sales-order.png';
-import misVendor from '../assets/projects/mis-vendor.png';
-import intranet from '../assets/projects/internal-management.png';
-import misInternal from '../assets/projects/mis-internal.png';
-import peparprov from '../assets/projects/peparprov.png';
-import portfolioV2 from '../assets/projects/portfolio-v2.png';
+import salesorder from '../assets/projects/sales-order.jpg';
+import misVendor from '../assets/projects/mis-vendor.jpg';
+import intranet from '../assets/projects/internal-management.jpg';
+import misInternal from '../assets/projects/mis-internal.jpg';
+import peparprov from '../assets/projects/peparprov.jpg';
+import portfolioV2 from '../assets/projects/portfolio-v2.jpg';
+import nookspace from '../assets/projects/nookspace.jpg';
 
 export const profile = {
   name: 'Sindunata',
@@ -24,14 +25,14 @@ export const profile = {
 };
 
 export const navLinks = [
-  { no: '01', id: 'work', label: 'Index' },
+  { no: '01', id: 'work', label: 'Work' },
   { no: '02', id: 'archive', label: 'Archive' },
   { no: '03', id: 'career', label: 'Career' },
   { no: '04', id: 'about', label: 'About' },
   { no: '05', id: 'contact', label: 'Contact' },
 ];
 
-// Ordered so image tiles and text tiles alternate in the draggable index.
+// Order here = order on the site (numbering N°001 … follows it).
 export const projects = [
   {
     id: 'sales-order',
@@ -42,7 +43,7 @@ export const projects = [
     period: '2024 — Now',
     company: 'PT Bali Towerindo Sentra Tbk',
     image: salesorder,
-    size: '1875 × 931',
+    size: '2400 × 1500',
     redacted: true,
     description:
       'Automated end-to-end sales, billing and payment reconciliation with ERP integration.',
@@ -65,66 +66,29 @@ export const projects = [
     ],
   },
   {
-    id: 'kantor-agent',
-    name: 'Kantor Agent',
-    subtitle: 'AI agent workspace for the IT team',
-    category: 'Professional',
-    type: 'AI Platform',
+    id: 'nookspace',
+    name: 'Nookspace',
+    subtitle: 'Self-hosted AI agent workspace for teams',
+    category: 'Personal',
+    type: 'AI Product',
     period: '2026 — Now',
-    company: 'PT Bali Towerindo Sentra Tbk',
+    company: 'Independent product',
+    image: nookspace,
+    size: '2400 × 1500',
+    demoData: true,
     description:
-      'A pixel-office web app where the team hands work to AI agents, one desk per project, with every change gated behind human approval.',
-    stack: ['Python', 'Claude Code', 'MCP', 'SQLite', 'systemd'],
-    features: [
-      'Agent desks per project',
-      'Approval cards for every write',
-      'Web diff review',
-      'Multi-user offices',
-      'Per-user usage quota',
-      'OAuth 2.1 MCP integration',
-    ],
+      'A self-hosted pixel office where each teammate hands work to Claude Code agents sitting at their desks. Every write to an outside system waits behind an approval card, and every code change is reviewed as a before/after diff.',
+    stack: ['Python', 'Claude Code', 'SQLite', 'systemd'],
     contributions: [
-      'Designed the agent runtime: each turn runs Claude Code headless with per-project tool allow and deny rules',
-      'Built the approval flow (draft → dry-run → approval card → execute) with backups and verification on apply',
-      'Built multi-user login, a private office per user and a fair-share quota: a guaranteed minimum plus a shared pool',
-      'Integrated the IT Project task system over MCP with per-user OAuth 2.1 (PKCE) login',
-      'Runs as a systemd service with daily database backups and a log of every applied change',
+      'Designed the agent runtime: each desk runs Claude Code headless with its own tools and allow / deny rules per project',
+      'Built the approval flow: the agent drafts, the system dry-runs, and nothing executes until the owner approves',
+      'Built change-set review with per-block diffs, conflict warnings and a read-only QA agent',
+      'Added team budgets in USD: a guaranteed minimum per user plus a shared pool, with an admin usage dashboard',
+      'Ships as a one-command installer with internal-CA HTTPS and daily backups, using only the Python standard library',
     ],
     impact: [
-      { value: '10', label: 'Agent desks' },
+      { value: '0', label: 'Third-party packages' },
       { value: '100%', label: 'Writes human-approved' },
-    ],
-  },
-  {
-    id: 'mis-vendor',
-    name: 'MIS Vendor',
-    subtitle: 'Inventory movement system',
-    category: 'Professional',
-    type: 'Enterprise System',
-    period: '2024 — Now',
-    company: 'PT Bali Towerindo Sentra Tbk',
-    image: misVendor,
-    size: '1893 × 930',
-    redacted: true,
-    description:
-      'End-to-end inventory movement across internal warehouses and vendors, integrated with Oracle DB.',
-    stack: ['Oracle DB', 'CodeIgniter', 'REST API', 'Node.js'],
-    features: [
-      'Material tracking',
-      'Approval workflow',
-      'Audit trail',
-      'MR system',
-      'Finance sync',
-    ],
-    contributions: [
-      'Built the inventory movement module between internal warehouses and vendors',
-      'Integrated Oracle DB for real-time stock and transaction consistency',
-      'Implemented the MR approval workflow and goods issuance',
-      'Developed audit trail and reporting for compliance',
-    ],
-    impact: [
-      { value: '98%', label: 'Stock accuracy' },
-      { value: '60%', label: 'Faster approvals' },
     ],
   },
   {
@@ -156,52 +120,36 @@ export const projects = [
     ],
   },
   {
-    id: 'intranet',
-    name: 'Internal Management',
-    subtitle: 'Employee & ticketing platform',
+    id: 'mis-vendor',
+    name: 'MIS Vendor',
+    subtitle: 'Inventory movement system',
     category: 'Professional',
-    type: 'Internal Platform',
+    type: 'Enterprise System',
     period: '2024 — Now',
     company: 'PT Bali Towerindo Sentra Tbk',
-    image: intranet,
-    size: '1888 × 906',
+    image: misVendor,
+    size: '2400 × 1500',
     redacted: true,
     description:
-      'Internal service platform with SLA-based ticketing and SSO authentication for every department.',
-    stack: ['CodeIgniter', 'SSO', 'SLA Tracking', 'RBAC'],
+      'End-to-end inventory movement across internal warehouses and vendors, integrated with Oracle DB.',
+    stack: ['Oracle DB', 'CodeIgniter', 'REST API', 'Node.js'],
     features: [
-      'Ticket management',
-      'SLA tracking',
-      'SSO auth',
-      'Role-based access',
-      'Multi-department support',
+      'Material tracking',
+      'Approval workflow',
+      'Audit trail',
+      'MR system',
+      'Finance sync',
     ],
     contributions: [
-      'Built the internal ticketing system for employee service requests',
-      'Implemented SLA tracking for measurable response and resolution time',
-      'Integrated SSO and role-based authorisation',
+      'Built the inventory movement module between internal warehouses and vendors',
+      'Integrated Oracle DB for real-time stock and transaction consistency',
+      'Implemented the MR approval workflow and goods issuance',
+      'Developed audit trail and reporting for compliance',
     ],
     impact: [
-      { value: '70%', label: 'Faster response' },
-      { value: '95%', label: 'SLA compliance' },
-      { value: '4.5/5', label: 'Satisfaction' },
+      { value: '98%', label: 'Stock accuracy' },
+      { value: '60%', label: 'Faster approvals' },
     ],
-  },
-  {
-    id: 'peparprov',
-    name: 'PEPARPROV Jateng 2023',
-    subtitle: 'Paralympic sports event website',
-    category: 'Personal',
-    type: 'Event Website',
-    period: '2023',
-    company: 'Freelance',
-    image: peparprov,
-    size: '1920 × 1084',
-    description:
-      'Website for the Central Java Province Paralympic Week IV sports event, held in Pati Regency in 2023.',
-    stack: ['React', 'MongoDB', 'Tailwind CSS'],
-    repo: 'https://github.com/sindunataa/npc-jateng',
-    demo: 'https://peparprov.npcjateng.com/',
   },
   {
     id: 'api-ikr',
@@ -232,34 +180,35 @@ export const projects = [
     ],
   },
   {
-    id: 'mis-internal',
-    name: 'MIS Internal',
-    subtitle: 'Inter-site inventory transfer',
+    id: 'intranet',
+    name: 'Internal Management',
+    subtitle: 'Employee & ticketing platform',
     category: 'Professional',
-    type: 'Inventory System',
+    type: 'Internal Platform',
     period: '2024 — Now',
     company: 'PT Bali Towerindo Sentra Tbk',
-    image: misInternal,
-    size: '1882 × 922',
+    image: intranet,
+    size: '2400 × 1500',
     redacted: true,
     description:
-      'Site-to-site inventory transfer with condition tracking, field audit support and full traceability.',
-    stack: ['PHP', 'Oracle DB', 'Audit Trail'],
+      'Internal service platform with SLA-based ticketing and SSO authentication for every department.',
+    stack: ['CodeIgniter', 'SSO', 'SLA Tracking', 'RBAC'],
     features: [
-      'Inter-site transfer',
-      'Field audit',
-      'Stock opname',
-      'Condition tracking',
-      'Full history',
+      'Ticket management',
+      'SLA tracking',
+      'SSO auth',
+      'Role-based access',
+      'Multi-department support',
     ],
     contributions: [
-      'Built a structured inter-site stock transfer workflow',
-      'Implemented item condition tracking (Good / Repair / Scrap)',
-      'Developed full movement history and traceability per item',
+      'Built the internal ticketing system for employee service requests',
+      'Implemented SLA tracking for measurable response and resolution time',
+      'Integrated SSO and role-based authorisation',
     ],
     impact: [
-      { value: '100%', label: 'Audit trail coverage' },
-      { value: '50%', label: 'Faster transfers' },
+      { value: '70%', label: 'Faster response' },
+      { value: '95%', label: 'SLA compliance' },
+      { value: '4.5/5', label: 'Satisfaction' },
     ],
   },
   {
@@ -292,6 +241,53 @@ export const projects = [
     ],
   },
   {
+    id: 'peparprov',
+    name: 'PEPARPROV Jateng 2023',
+    subtitle: 'Paralympic sports event website',
+    category: 'Personal',
+    type: 'Event Website',
+    period: '2023',
+    company: 'Freelance',
+    image: peparprov,
+    size: '2400 × 1500',
+    description:
+      'Website for the Central Java Province Paralympic Week IV sports event, held in Pati Regency in 2023.',
+    stack: ['React', 'MongoDB', 'Tailwind CSS'],
+    repo: 'https://github.com/sindunataa/npc-jateng',
+    demo: 'https://peparprov.npcjateng.com/',
+  },
+  {
+    id: 'mis-internal',
+    name: 'MIS Internal',
+    subtitle: 'Inter-site inventory transfer',
+    category: 'Professional',
+    type: 'Inventory System',
+    period: '2024 — Now',
+    company: 'PT Bali Towerindo Sentra Tbk',
+    image: misInternal,
+    size: '2400 × 1500',
+    redacted: true,
+    description:
+      'Site-to-site inventory transfer with condition tracking, field audit support and full traceability.',
+    stack: ['PHP', 'Oracle DB', 'Audit Trail'],
+    features: [
+      'Inter-site transfer',
+      'Field audit',
+      'Stock opname',
+      'Condition tracking',
+      'Full history',
+    ],
+    contributions: [
+      'Built a structured inter-site stock transfer workflow',
+      'Implemented item condition tracking (Good / Repair / Scrap)',
+      'Developed full movement history and traceability per item',
+    ],
+    impact: [
+      { value: '100%', label: 'Audit trail coverage' },
+      { value: '50%', label: 'Faster transfers' },
+    ],
+  },
+  {
     id: 'portfolio-v2',
     name: 'Portfolio v2',
     subtitle: 'Previous personal site',
@@ -300,7 +296,7 @@ export const projects = [
     period: 'Personal',
     company: 'Personal project',
     image: portfolioV2,
-    size: '1564 × 956',
+    size: '2400 × 1500',
     description:
       'An earlier version of this portfolio, built with Next.js and Supabase.',
     stack: ['Next.js', 'Supabase', 'CSS'],

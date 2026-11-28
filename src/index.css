@@ -67,11 +67,7 @@ body {
   }
 
   .hairline {
-    border-color: rgb(var(--ink) / 0.14);
-  }
-
-  .hairline-light {
-    border-color: rgb(var(--paper) / 0.16);
+    border-color: rgb(var(--ink));
   }
 
   /* Underline that draws in on hover. */

@@ -41,7 +41,7 @@ export function Fade({ as = 'div', delay = 0, y = 24, className = '', children, 
   );
 }
 
-// Hairline that draws in from the left, pinned to the top of a relative parent.
+// Hard rule that draws in from the left, pinned to the top of a relative parent.
 export function DrawLine({ dark = false, delay = 0, className = 'top-0' }) {
   return (
     <motion.span
@@ -51,7 +51,7 @@ export function DrawLine({ dark = false, delay = 0, className = 'top-0' }) {
         show: { scaleX: 1, transition: { duration: 1.3, delay, ease } },
       }}
       className={`pointer-events-none absolute inset-x-0 h-px origin-left ${
-        dark ? 'bg-paper/[0.16]' : 'bg-ink/[0.14]'
+        dark ? 'bg-paper/40' : 'bg-ink'
       } ${className}`}
     />
   );

@@ -5,12 +5,12 @@ import { projects } from '../data/content';
 
 const ease = [0.76, 0, 0.24, 1];
 
-function Block({ no, title, children }) {
+function Block({ title, children }) {
   return (
     <InView as="section" amount={0.2} className="relative grid grid-cols-12 gap-x-4 gap-y-4 py-8">
       <DrawLine />
       <Fade as="h3" y={10} delay={0.1} className="label col-span-12 text-muted md:col-span-3">
-        ({no}) {title}
+        {title}
       </Fade>
       <Fade y={20} delay={0.2} className="col-span-12 md:col-span-9">
         {children}
@@ -44,9 +44,6 @@ export default function CaseFile({ id, onClose, onNavigate }) {
 
   if (!project) return null;
 
-  let block = 0;
-  const nextNo = () => String(++block).padStart(2, '0');
-
   return (
     <motion.div
       role="dialog"
@@ -65,12 +62,11 @@ export default function CaseFile({ id, onClose, onNavigate }) {
             type="button"
             onClick={onClose}
             className="label link-draw py-1">
-            ← Back to index
+            ← Back
           </button>
           <span className="label text-muted">
-            N°{project.no} / {String(projects.length).padStart(3, '0')}
+            {project.no} / {String(projects.length).padStart(3, '0')}
           </span>
-          <span className="label hidden text-muted sm:inline">Esc · ← →</span>
         </div>
 
         <motion.article
@@ -81,9 +77,7 @@ export default function CaseFile({ id, onClose, onNavigate }) {
           className="gutter pb-10">
           {/* title */}
           <header className="pb-10 pt-10 sm:pt-16">
-            <p className="label text-muted">
-              {project.category} — {project.type}
-            </p>
+            <p className="label text-muted">{project.type}</p>
             <h2
               id="case-title"
               className="mt-5 text-[clamp(2.75rem,9vw,8.5rem)] font-medium leading-[0.88] tracking-[-0.05em]">
@@ -93,11 +87,9 @@ export default function CaseFile({ id, onClose, onNavigate }) {
               {project.subtitle}
             </p>
 
-            <dl className="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4">
+            <dl className="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 md:max-w-[50%]">
               {[
-                ['Client', project.company],
                 ['Year', project.period],
-                ['Type', project.type],
                 ['Stack', project.stack.join(', ')],
               ].map(([term, value]) => (
                 <div key={term} className="hairline border-t pt-3">
@@ -111,44 +103,35 @@ export default function CaseFile({ id, onClose, onNavigate }) {
           {/* cover */}
           <InView as="figure" amount={0.15}>
             {project.image ? (
-              <MaskReveal delay={0.3} className="overflow-hidden bg-paper-2">
+              <MaskReveal delay={0.3} className="overflow-hidden border border-ink bg-paper-2">
                 <SettleImage
                   delay={0.3}
                   src={project.image}
-                  alt={`${project.name} interface${project.redacted ? ', sensitive data redacted' : ''}`}
+                  alt={`${project.name} interface${project.redacted ? ', sensitive data redacted' : ''}${project.demoData ? ', demo data' : ''}`}
                   className="w-full"
                 />
               </MaskReveal>
             ) : (
-              <MaskReveal delay={0.3} className="flex aspect-[16/7] flex-col justify-between bg-ink p-5 text-paper sm:p-8">
-                <span className="label text-paper/50">Fig. 00 — Cover</span>
+              <MaskReveal delay={0.3} className="flex aspect-[16/7] items-end bg-ink p-5 text-paper sm:p-8">
                 <span className="font-serif text-[clamp(2.5rem,8vw,7rem)] italic leading-[0.9]">
                   {project.name}
                 </span>
-                <span className="label text-paper/50">
-                  Internal system — screenshots not public
-                </span>
               </MaskReveal>
             )}
-            <figcaption className="mt-2 flex justify-between gap-4 text-muted">
-              <span className="label">Fig. 00 — Cover</span>
-              <span className="label">
-                {project.image
-                  ? `${project.size}${project.redacted ? ' — Redacted' : ''}`
-                  : 'No public figure'}
-              </span>
-            </figcaption>
+            {project.demoData && (
+              <figcaption className="label mt-2 text-muted">Screenshot with demo data</figcaption>
+            )}
           </InView>
 
           <div className="mt-14">
-            <Block no={nextNo()} title="Description">
+            <Block title="Description">
               <p className="max-w-[48ch] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.25] tracking-[-0.02em]">
                 {project.description}
               </p>
             </Block>
 
             {project.impact && (
-              <Block no={nextNo()} title="Impact">
+              <Block title="Impact">
                 <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
                   {project.impact.map((item) => (
                     <div key={item.label}>
@@ -162,29 +145,12 @@ export default function CaseFile({ id, onClose, onNavigate }) {
               </Block>
             )}
 
-            {project.features && (
-              <Block no={nextNo()} title="Features">
-                <ul className="grid gap-x-8 sm:grid-cols-2">
-                  {project.features.map((f, i) => (
-                    <li
-                      key={f}
-                      className="hairline flex items-baseline gap-4 border-b py-3 text-[16px]">
-                      <span className="label text-muted">{String(i + 1).padStart(2, '0')}</span>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </Block>
-            )}
-
             {project.contributions && (
-              <Block no={nextNo()} title="Contributions">
+              <Block title="Contributions">
                 <ol className="space-y-4">
                   {project.contributions.map((c, i) => (
                     <li key={c} className="flex gap-4 text-[17px] leading-snug">
-                      <span className="label pt-1 text-muted">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
+                      <span className="label pt-1 text-muted">{String(i + 1).padStart(2, '0')}</span>
                       <span className="max-w-[60ch]">{c}</span>
                     </li>
                   ))}
@@ -193,7 +159,7 @@ export default function CaseFile({ id, onClose, onNavigate }) {
             )}
 
             {(project.repo || project.demo) && (
-              <Block no={nextNo()} title="Links">
+              <Block title="Links">
                 <div className="flex flex-wrap gap-x-8 gap-y-3 text-[17px]">
                   {project.demo && (
                     <a href={project.demo} target="_blank" rel="noopener noreferrer" className="link-draw">
@@ -215,7 +181,7 @@ export default function CaseFile({ id, onClose, onNavigate }) {
             type="button"
             onClick={() => onNavigate(next.id)}
             className="group hairline mt-10 block w-full border-t pt-6 text-left">
-            <span className="label text-muted">N°{next.no} — Next project</span>
+            <span className="label text-muted">Next</span>
             <span className="mt-4 block text-[clamp(2.5rem,8vw,7rem)] font-medium leading-[0.9] tracking-[-0.05em] transition-colors group-hover:text-accent">
               {next.name} →
             </span>
