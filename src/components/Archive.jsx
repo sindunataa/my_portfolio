@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 import SectionHead from './SectionHead';
 import { DrawLine, Fade, InView, SplitText } from './motion';
-import { projects } from '../data/content';
+import { usePrefs } from '../prefs';
 
 const filters = ['All', 'Professional', 'Personal'];
 
 export default function Archive({ onOpen }) {
+  const { t, data } = usePrefs();
+  const { projects, navLinks } = data;
   const [filter, setFilter] = useState('All');
   const [hovered, setHovered] = useState(null);
   const [finePointer, setFinePointer] = useState(false);
@@ -26,7 +28,7 @@ export default function Archive({ onOpen }) {
 
   const list = useMemo(
     () => (filter === 'All' ? projects : projects.filter((p) => p.category === filter)),
-    [filter]
+    [filter, projects]
   );
 
   const counts = useMemo(
@@ -37,16 +39,16 @@ export default function Archive({ onOpen }) {
           f === 'All' ? projects.length : projects.filter((p) => p.category === f).length,
         ])
       ),
-    []
+    [projects]
   );
 
   const preview = finePointer ? projects.find((p) => p.id === hovered) : null;
 
   return (
     <section id="archive" className="scroll-mt-4 pb-24 pt-20 sm:pt-28">
-      <SectionHead no="02" title="Archive" />
+      <SectionHead no="02" title={navLinks[1].label} />
 
-      <InView amount={0.5} className="gutter mt-10 flex flex-wrap gap-x-6 gap-y-2 pb-4" role="group" aria-label="Filter projects">
+      <InView amount={0.5} className="gutter mt-10 flex flex-wrap gap-x-6 gap-y-2 pb-4" role="group" aria-label={t.filterLabel}>
         {filters.map((f) => (
           <Fade
             as="button"
@@ -60,7 +62,7 @@ export default function Archive({ onOpen }) {
               filter === f ? 'text-ink' : 'text-muted hover:text-ink'
             }`}>
             <span className={filter === f ? 'border-b border-ink pb-0.5' : ''}>
-              {f}
+              {t.categories[f]}
             </span>{' '}
             <sup>{String(counts[f]).padStart(2, '0')}</sup>
           </Fade>

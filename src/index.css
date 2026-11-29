@@ -12,6 +12,15 @@
   --gutter: 1rem;
 }
 
+/* Dark mode: paper and ink trade places; the accent stays. */
+:root[data-theme='dark'] {
+  --paper: 18 18 18;
+  --paper-2: 32 32 30;
+  --ink: 236 234 229;
+  --muted: 148 145 138;
+  color-scheme: dark;
+}
+
 @media (min-width: 640px) {
   :root {
     --gutter: 1.5rem;
@@ -37,6 +46,7 @@ html {
 
 body {
   background: rgb(var(--paper));
+  transition: background-color 0.4s ease, color 0.4s ease;
   color: rgb(var(--ink));
   font-family: 'Inter Tight', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;

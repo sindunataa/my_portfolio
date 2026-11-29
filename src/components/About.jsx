@@ -1,15 +1,18 @@
 import SectionHead from './SectionHead';
 import { DrawLine, Fade, InView, ScrollWords } from './motion';
-import { about } from '../data/content';
+import { usePrefs } from '../prefs';
 
 export default function About() {
+  const { data } = usePrefs();
+  const { about, navLinks } = data;
   return (
     <section id="about" className="scroll-mt-4 pb-24 pt-20 sm:pt-28">
-      <SectionHead no="04" title="About" />
+      <SectionHead no="04" title={navLinks[3].label} />
 
       <div className="gutter mt-12 grid grid-cols-12 gap-x-4 gap-y-14">
         {/* words light up as the paragraph scrolls through */}
         <ScrollWords
+          key={about.statement}
           text={about.statement}
           className="col-span-12 text-[clamp(1.75rem,3.8vw,3.6rem)] leading-[1.05] tracking-[-0.04em] lg:col-span-10"
         />

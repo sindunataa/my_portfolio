@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { DrawLine, Fade, InView, MaskReveal, SettleImage } from './motion';
-import { projects } from '../data/content';
+import { usePrefs } from '../prefs';
 
 const ease = [0.76, 0, 0.24, 1];
 
@@ -20,6 +20,8 @@ function Block({ title, children }) {
 }
 
 export default function CaseFile({ id, onClose, onNavigate }) {
+  const { t, data } = usePrefs();
+  const { projects } = data;
   const index = projects.findIndex((p) => p.id === id);
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
@@ -62,7 +64,7 @@ export default function CaseFile({ id, onClose, onNavigate }) {
             type="button"
             onClick={onClose}
             className="label link-draw py-1">
-            ← Back
+            {t.back}
           </button>
           <span className="label text-muted">
             {project.no} / {String(projects.length).padStart(3, '0')}
@@ -89,8 +91,8 @@ export default function CaseFile({ id, onClose, onNavigate }) {
 
             <dl className="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 md:max-w-[50%]">
               {[
-                ['Year', project.period],
-                ['Stack', project.stack.join(', ')],
+                [t.year, project.period],
+                [t.stack, project.stack.join(', ')],
               ].map(([term, value]) => (
                 <div key={term} className="hairline border-t pt-3">
                   <dt className="label text-muted">{term}</dt>
@@ -107,7 +109,7 @@ export default function CaseFile({ id, onClose, onNavigate }) {
                 <SettleImage
                   delay={0.3}
                   src={project.image}
-                  alt={`${project.name} interface${project.redacted ? ', sensitive data redacted' : ''}${project.demoData ? ', demo data' : ''}`}
+                  alt={`${project.name} ${t.interface}${project.redacted ? `, ${t.redacted}` : ''}`}
                   className="w-full"
                 />
               </MaskReveal>
@@ -119,19 +121,19 @@ export default function CaseFile({ id, onClose, onNavigate }) {
               </MaskReveal>
             )}
             {project.demoData && (
-              <figcaption className="label mt-2 text-muted">Screenshot with demo data</figcaption>
+              <figcaption className="label mt-2 text-muted">{t.demoData}</figcaption>
             )}
           </InView>
 
           <div className="mt-14">
-            <Block title="Description">
+            <Block title={t.description}>
               <p className="max-w-[48ch] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.25] tracking-[-0.02em]">
                 {project.description}
               </p>
             </Block>
 
             {project.impact && (
-              <Block title="Impact">
+              <Block title={t.impact}>
                 <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
                   {project.impact.map((item) => (
                     <div key={item.label}>
@@ -146,7 +148,7 @@ export default function CaseFile({ id, onClose, onNavigate }) {
             )}
 
             {project.contributions && (
-              <Block title="Contributions">
+              <Block title={t.contributions}>
                 <ol className="space-y-4">
                   {project.contributions.map((c, i) => (
                     <li key={c} className="flex gap-4 text-[17px] leading-snug">
@@ -159,16 +161,16 @@ export default function CaseFile({ id, onClose, onNavigate }) {
             )}
 
             {(project.repo || project.demo) && (
-              <Block title="Links">
+              <Block title={t.links}>
                 <div className="flex flex-wrap gap-x-8 gap-y-3 text-[17px]">
                   {project.demo && (
                     <a href={project.demo} target="_blank" rel="noopener noreferrer" className="link-draw">
-                      Live site ↗
+                      {t.liveSite}
                     </a>
                   )}
                   {project.repo && (
                     <a href={project.repo} target="_blank" rel="noopener noreferrer" className="link-draw">
-                      Source code ↗
+                      {t.sourceCode}
                     </a>
                   )}
                 </div>
@@ -181,7 +183,7 @@ export default function CaseFile({ id, onClose, onNavigate }) {
             type="button"
             onClick={() => onNavigate(next.id)}
             className="group hairline mt-10 block w-full border-t pt-6 text-left">
-            <span className="label text-muted">Next</span>
+            <span className="label text-muted">{t.next}</span>
             <span className="mt-4 block text-[clamp(2.5rem,8vw,7rem)] font-medium leading-[0.9] tracking-[-0.05em] transition-colors group-hover:text-accent">
               {next.name} →
             </span>

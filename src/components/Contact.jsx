@@ -2,7 +2,7 @@ import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import SectionHead from './SectionHead';
 import { Fade, InView, SplitText } from './motion';
-import { profile } from '../data/content';
+import { usePrefs } from '../prefs';
 
 // EmailJS IDs are public by design; set them in .env to override.
 const EMAILJS = {
@@ -14,6 +14,8 @@ const EMAILJS = {
 const empty = { name: '', email: '', message: '' };
 
 export default function Contact() {
+  const { t, data } = usePrefs();
+  const { profile, navLinks } = data;
   const [form, setForm] = useState(empty);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
 
@@ -46,14 +48,14 @@ export default function Contact() {
 
   return (
     <section id="contact" className="scroll-mt-4 bg-ink pt-20 text-paper sm:pt-28">
-      <SectionHead no="05" title="Contact" dark />
+      <SectionHead no="05" title={navLinks[4].label} dark />
 
       <div className="gutter mt-12 grid grid-cols-12 gap-x-4 gap-y-16">
         <InView amount={0.3} className="col-span-12 lg:col-span-6">
           <p className="text-[clamp(2rem,4.6vw,4.5rem)] leading-[0.98] tracking-[-0.045em]">
-            <SplitText text="Got a system to build?" stagger={0.05} />{' '}
+            <SplitText key={t.contactLine} text={t.contactLine} stagger={0.05} />{' '}
             <Fade as="em" delay={0.4} y={16} className="inline-block font-serif font-normal italic text-paper/60">
-              Let&rsquo;s talk.
+              {t.contactEm}
             </Fade>
           </p>
           <Fade as="ul" delay={0.55} y={12} className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
@@ -64,7 +66,7 @@ export default function Contact() {
             </li>
             <li>
               <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="label link-draw">
-                Résumé ↗
+                {t.resume} ↗
               </a>
             </li>
           </Fade>
@@ -73,7 +75,7 @@ export default function Contact() {
         <InView amount={0.2} className="col-span-12 lg:col-span-5 lg:col-start-8">
           <form onSubmit={onSubmit} className="space-y-8">
             <Fade as="label" delay={0.1} y={18} className="block">
-              <span className="label text-paper/50">Name</span>
+              <span className="label text-paper/50">{t.name}</span>
               <input
                 className="field-input"
                 type="text"
@@ -83,11 +85,11 @@ export default function Contact() {
                 maxLength={120}
                 value={form.name}
                 onChange={onChange}
-                placeholder="Your name"
+                placeholder={t.namePh}
               />
             </Fade>
             <Fade as="label" delay={0.2} y={18} className="block">
-              <span className="label text-paper/50">Email</span>
+              <span className="label text-paper/50">{t.email}</span>
               <input
                 className="field-input"
                 type="email"
@@ -100,7 +102,7 @@ export default function Contact() {
               />
             </Fade>
             <Fade as="label" delay={0.3} y={18} className="block">
-              <span className="label text-paper/50">Message</span>
+              <span className="label text-paper/50">{t.message}</span>
               <textarea
                 className="field-input resize-none"
                 name="message"
@@ -109,20 +111,20 @@ export default function Contact() {
                 maxLength={4000}
                 value={form.message}
                 onChange={onChange}
-                placeholder="Tell me about the project"
+                placeholder={t.messagePh}
               />
             </Fade>
 
             <Fade delay={0.45} y={18} className="flex items-center justify-between gap-4">
               <p className="label text-paper/60" role="status" aria-live="polite">
-                {status === 'sent' && 'Message sent — I will reply soon.'}
-                {status === 'error' && 'Could not send. Please email me directly.'}
+                {status === 'sent' && t.sent}
+                {status === 'error' && t.sendError}
               </p>
               <button
                 type="submit"
                 disabled={status === 'sending'}
                 className="group inline-flex shrink-0 items-center gap-3 border border-paper bg-paper px-6 py-3 text-[15px] font-medium text-ink transition-colors hover:bg-accent hover:text-paper disabled:cursor-wait disabled:opacity-60">
-                {status === 'sending' ? 'Sending…' : 'Send'}
+                {status === 'sending' ? t.sending : t.send}
                 <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </button>
             </Fade>
@@ -153,7 +155,7 @@ export default function Contact() {
       <footer className="gutter flex items-baseline justify-between gap-4 pb-24 pt-5 sm:pb-28">
         <p className="label text-paper/50">© {new Date().getFullYear()} {profile.name}</p>
         <a href="#top" className="label link-draw text-paper/70">
-          Top ↑
+          {t.top}
         </a>
       </footer>
     </section>

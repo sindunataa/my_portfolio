@@ -36,7 +36,7 @@ export default function App() {
         <Dock />
 
         <main>
-          <Hero />
+          <Hero onOpen={setOpenId} />
           <WorkField onOpen={setOpenId} />
           <Archive onOpen={setOpenId} />
           <Career />

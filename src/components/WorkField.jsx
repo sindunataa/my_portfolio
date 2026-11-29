@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useMotionValue } from 'framer-motion';
 import SectionHead from './SectionHead';
 import { Fade, InView, MaskReveal, SettleImage } from './motion';
-import { projects } from '../data/content';
+import { usePrefs } from '../prefs';
 
 const glide = { type: 'spring', stiffness: 170, damping: 30, mass: 0.6 };
 
-function Tile({ project, onOpen, dragged, onFocusTile }) {
+function Tile({ project, onOpen, dragged, onFocusTile, openLabel }) {
   const hasImage = Boolean(project.image);
 
   return (
@@ -21,7 +21,7 @@ function Tile({ project, onOpen, dragged, onFocusTile }) {
         onClick={() => !dragged.current && onOpen(project.id)}
         onFocus={(e) => onFocusTile(e.currentTarget.parentElement)}
         className="group block w-full text-left"
-        aria-label={`Open ${project.name}`}>
+        aria-label={`${openLabel} ${project.name}`}>
         {hasImage ? (
           <MaskReveal className="relative aspect-[16/10] overflow-hidden border border-ink bg-paper-2">
             <SettleImage
@@ -55,6 +55,8 @@ function Tile({ project, onOpen, dragged, onFocusTile }) {
 }
 
 export default function WorkField({ onOpen }) {
+  const { t, data } = usePrefs();
+  const { projects, navLinks } = data;
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const dragged = useRef(false);
@@ -179,8 +181,8 @@ export default function WorkField({ onOpen }) {
 
   return (
     <section id="work" className="scroll-mt-4 pb-24 pt-20 sm:pt-28">
-      <SectionHead no="01" title="Work">
-        {String(projects.length).padStart(2, '0')} projects
+      <SectionHead no="01" title={navLinks[0].label}>
+        {String(projects.length).padStart(2, '0')} {t.projects}
       </SectionHead>
 
       <div
@@ -212,6 +214,7 @@ export default function WorkField({ onOpen }) {
               onOpen={onOpen}
               dragged={dragged}
               onFocusTile={onFocusTile}
+              openLabel={t.open}
             />
           ))}
         </motion.ul>
@@ -219,12 +222,12 @@ export default function WorkField({ onOpen }) {
 
       <InView amount={0.5} className="gutter mt-6 flex items-center justify-between gap-6">
         <Fade as="span" y={8} className="label text-muted">
-          Drag / scroll
+          {t.dragScroll}
         </Fade>
         <Fade as="span" y={8} delay={0.08} className="flex gap-2">
           {[
-            [-1, '←', 'Previous'],
-            [1, '→', 'Next'],
+            [-1, '←', t.previous],
+            [1, '→', t.next],
           ].map(([dir, glyph, name]) => (
             <button
               key={name}

@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll } from 'framer-motion';
-import { navLinks } from '../data/content';
+import { usePrefs } from '../prefs';
+import { INTRO_REVEAL } from './intro';
 
 // Floating navigation pill, bottom centre. Highlights the section in view
 // and flips to a light pill over the dark Contact section.
 export default function Dock() {
+  const { data } = usePrefs();
+  const { navLinks } = data;
   const [active, setActive] = useState(null);
   const { scrollYProgress } = useScroll();
 
@@ -24,7 +27,7 @@ export default function Dock() {
     );
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, []);
+  }, [navLinks]);
 
   const light = active === 'contact';
 
@@ -33,7 +36,7 @@ export default function Dock() {
       aria-label="Primary"
       initial={{ y: 80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ delay: 1.6, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ delay: INTRO_REVEAL + 0.7, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-3 sm:bottom-5">
       <div
         className={`relative overflow-hidden rounded-full p-1 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors duration-500 ${

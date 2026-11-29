@@ -3,16 +3,23 @@ import { useEffect, useRef } from 'react';
 // Interactive halftone: the image is sampled into a grid of square "pixels"
 // sized by darkness. Squares fly in, scatter away from the cursor, turn
 // accent near it, and spring back home. Click / tap sends a shockwave.
-const INK = '#121212';
 const ACCENT = '#DE4A2A';
+
+// Current ink colour from the CSS tokens (it flips in dark mode).
+const readInk = () => {
+  const v = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
+  return v ? `rgb(${v.split(/\s+/).join(',')})` : '#121212';
+};
 
 const RADIUS = 120; // cursor influence (css px)
 const PUSH = 2.4; // cursor force
 const SPRING = 0.075; // pull back home
 const DAMPING = 0.8;
 
-export default function Halftone({ src, delay = 0, className = '', label }) {
+export default function Halftone({ src, delay = 0, className = '', label, theme = 'light' }) {
   const canvasRef = useRef(null);
+  const api = useRef(null);
+  const themeRef = useRef(theme);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -28,6 +35,7 @@ export default function Halftone({ src, delay = 0, className = '', label }) {
     let ready = false;
     let started = reduce || delay === 0;
     const pointer = { x: -9999, y: -9999, active: false };
+    let ink = readInk();
     const img = new Image();
 
     const build = (scatter) => {
@@ -63,6 +71,7 @@ export default function Halftone({ src, delay = 0, className = '', label }) {
           const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
           // Darkness with a little contrast; transparent = paper.
           // Smoothstep contrast: light skin drops to fine dots, features stay bold.
+          // Dark mode keeps the same sizing: the portrait reads as a light "negative".
           const t = Math.min(1, Math.max(0, ((1 - lum) * alpha - 0.14) / 0.6));
           const dark = t * t * (3 - 2 * t);
           const size = Math.round(dark * cell * 0.9 * 2) / 2;
@@ -87,7 +96,7 @@ export default function Halftone({ src, delay = 0, className = '', label }) {
       ctx.clearRect(0, 0, width, height);
       const hot = [];
       const r2 = (RADIUS * 0.55) ** 2;
-      ctx.fillStyle = INK;
+      ctx.fillStyle = ink;
       for (let i = 0; i < dots.length; i += 1) {
         const d = dots[i];
         if (pointer.active) {
@@ -226,6 +235,20 @@ export default function Halftone({ src, delay = 0, className = '', label }) {
     };
     img.src = src;
 
+    // Theme switch: recolour and let the squares fly in again.
+    api.current = {
+      retheme() {
+        if (!ready) return;
+        ink = readInk();
+        build(!reduce);
+        if (reduce) draw();
+        else {
+          started = true;
+          wake();
+        }
+      },
+    };
+
     io.observe(canvas);
     if (!reduce) {
       window.addEventListener('pointermove', onMove, { passive: true });
@@ -243,6 +266,12 @@ export default function Halftone({ src, delay = 0, className = '', label }) {
       canvas.removeEventListener('pointerdown', onDown);
     };
   }, [src, delay]);
+
+  useEffect(() => {
+    if (themeRef.current === theme) return;
+    themeRef.current = theme;
+    api.current?.retheme();
+  }, [theme]);
 
   return (
     <canvas
